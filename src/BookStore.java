@@ -1,6 +1,7 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.Scanner;
 
 /**
@@ -35,7 +36,7 @@ public class BookStore {
             fileScanner = new Scanner(file);
             while (fileScanner.hasNextLine()) {
                 String oneLine = fileScanner.nextLine();
-                String[] parts = oneLine.split(",");
+                String[] parts = oneLine.split(";");
                 if (parts.length == 3) {
                     try {
                         String title = parts[0].trim();
@@ -77,19 +78,52 @@ public class BookStore {
     }
 
     /**
+     * Prints all novel titles in uppercase.
+     */
+    private void printAllTitles() {
+        novels.stream()
+                .map(x -> x.getTitle().toUpperCase())
+                .forEach(System.out::println);
+    }
+
+    /**
+     * Finds and prints the details of a novel by its title.
+     * @param bookTitle The title of the book to find.
+     */
+    private void printBookTitle(String bookTitle) {
+        novels.stream()
+                .filter(n -> Objects.equals(n.getTitle(), bookTitle))
+                .forEach(System.out::println);
+    }
+
+    /**
+     * Prints all novel titles in alphabetical order, case-insensitively.
+     */
+    private void printTitlesInAlphaOrder() {
+        novels.stream()
+                .map(Novel::getTitle)
+                .map(String::toUpperCase)
+                .sorted()
+                .forEach(System.out::println);
+    }
+
+    /**
      * The main method for the BookStore application.
      * @param args The command line arguments.
      */
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        BookStore canadaBooks = new BookStore("Canada Books");
+        System.out.println("Welcome to " + canadaBooks.bookStoreName + "!");
+        System.out.println("======================================================");
+        System.out.println("Output from  printAll() ");
+        canadaBooks.printAllTitles();
+        System.out.println("======================================================");
+        System.out.println("Output from  printBookTitle('I, Claudius') ");
+        canadaBooks.printBookTitle("I, Claudius");
+        System.out.println("======================================================");
+        System.out.println("Output from  printTitlesInAlphaOrder() ");
+        canadaBooks.printTitlesInAlphaOrder();
+        System.out.println("======================================================");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
-    }
-    
-}
+    } // end of main method
+} // end of class
