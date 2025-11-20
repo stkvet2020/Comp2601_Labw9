@@ -1,8 +1,7 @@
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
-import java.util.Objects;
-import java.util.Scanner;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * Represents a bookstore, which contains a collection of novels.
@@ -10,6 +9,7 @@ import java.util.Scanner;
  * @version 1.0
  */
 public class BookStore {
+    private static final int YEARS_IN_DECADE = 9;
     private String bookStoreName;
     private ArrayList<Novel> novels;
 
@@ -108,6 +108,62 @@ public class BookStore {
     }
 
     /**
+     * Finds and prints all novels published in a specific decade, sorted by publication year.
+     * A decade is defined as a 10-year period starting from the given year (e.g., 1950 represents 1950-1959).
+     *
+     * @param decade The starting year of the decade (e.g., 1950).
+     */
+    private void printGroupByDecade(int decade) {
+        int endYear = decade + YEARS_IN_DECADE;
+        List<Novel> novelsInDecade = novels.stream()
+                .filter(novel -> {
+                    int year = novel.getYearPublished();
+                    return (year >= decade) && (year <= endYear);
+                })
+                .sorted(Comparator.comparingInt(Novel::getYearPublished))
+                .collect(Collectors.toList());
+
+        if (novelsInDecade.isEmpty()) {
+            System.out.println("  No novels found in the " + decade + "s.");
+        } else {
+            novelsInDecade.forEach(System.out::println);
+        }
+    }
+
+    /**
+     * Finds and prints the novel with the longest title.
+     * If multiple novels have the same longest title length, one is chosen arbitrarily.
+     */
+    private void getLongest() {
+        Comparator<Novel> novelTitleLengthComparator = Comparator.comparingInt(x -> x.getTitle().length());
+        Optional<Novel> longestTitleLength = novels.stream()
+                .max(novelTitleLengthComparator);
+        if (longestTitleLength.isPresent()) {
+            System.out.println(
+                    "Longest book title: " + longestTitleLength.get().getTitle()
+            );
+        }
+    }
+
+    /**
+     * Checks if there is at least one novel published within a given range of years (inclusive).
+     *
+     * @param firstYear The starting year of the range.
+     * @param lastYear  The ending year of the range.
+     * @return true if a book exists within the range, false otherwise.
+     */
+    boolean isThereABookWrittenBetween(int firstYear, int lastYear) {
+        return novels.stream().anyMatch(novel -> {
+            int year = novel.getYearPublished();
+            return (year >= firstYear) && (year <= lastYear);
+        });
+    }
+    // howManyBooksContain(string word)
+    // whichPercentWrittenBetween(int firstYear, int lastYear)
+    //getOldestBook()
+    //getBooksTHisLength(int Title Length)
+
+    /**
      * The main method for the BookStore application.
      * @param args The command line arguments.
      */
@@ -115,7 +171,7 @@ public class BookStore {
         BookStore canadaBooks = new BookStore("Canada Books");
         System.out.println("Welcome to " + canadaBooks.bookStoreName + "!");
         System.out.println("======================================================");
-        System.out.println("Output from  printAll() ");
+        System.out.println("Output from  printAllTitles() ");
         canadaBooks.printAllTitles();
         System.out.println("======================================================");
         System.out.println("Output from  printBookTitle('I, Claudius') ");
@@ -123,6 +179,15 @@ public class BookStore {
         System.out.println("======================================================");
         System.out.println("Output from  printTitlesInAlphaOrder() ");
         canadaBooks.printTitlesInAlphaOrder();
+        System.out.println("======================================================");
+        System.out.println("Output from  printGroupByDecade(1950) ");
+        canadaBooks.printGroupByDecade(1950);
+        System.out.println("======================================================");
+        System.out.println("Output from  getLongest() ");
+        canadaBooks.getLongest();
+        System.out.println("======================================================");
+        System.out.println("True or False : isThereABookWrittenBetween(1900,1910) ?");
+        System.out.println(canadaBooks.isThereABookWrittenBetween(1900, 1910));
         System.out.println("======================================================");
 
     } // end of main method
