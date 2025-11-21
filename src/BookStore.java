@@ -159,6 +159,9 @@ public class BookStore {
         });
     }
     // howManyBooksContain(string word)
+    int howManyBooksContain(String word){
+        return (int) novels.stream().filter(novel -> novel.getTitle().toUpperCase().contains(word.toUpperCase())).count();
+    }
     // whichPercentWrittenBetween(int firstYear, int lastYear)
     //getOldestBook()
     //getBooksTHisLength(int Title Length)
@@ -189,6 +192,8 @@ public class BookStore {
         System.out.println("True or False : isThereABookWrittenBetween(1900,1910) ?");
         System.out.println(canadaBooks.isThereABookWrittenBetween(1900, 1910));
         System.out.println("======================================================");
-
+        System.out.println("howManyBooksContain('sun')");
+        System.out.println("There are "+ canadaBooks.howManyBooksContain("sun")+ " books with the word 'sun' in the title" );
+        System.out.println("======================================================");
     } // end of main method
 } // end of class
