@@ -189,16 +189,31 @@ public class BookStore {
         return ((double) countInRange / novels.size()) * 100.0;
     }
 
-    String getOldestBook(){
+    /**
+     * Finds the oldest novel in the collection based on publication year.
+     *
+     * @return A string representation of the oldest novel, or a message if the collection is empty.
+     */
+    String getOldestBook() {
         Comparator<Novel> yearPublishedComparator = Comparator.comparingInt(Novel::getYearPublished);
         Optional<Novel> oldestBook = novels.stream()
                 .min(yearPublishedComparator);
         if (oldestBook.isPresent()) {
             return oldestBook.get().toString();
         }
+        return "No books found.";
+    }
 
-           return "No books found.";
-
+    /**
+     * Finds all novels with a title of a specific length.
+     *
+     * @param length The exact length of the title to search for.
+     * @return A list of novels that match the specified title length. The list will be empty if no matches are found.
+     */
+    List<Novel> getBooksThisLength(int length) {
+        return novels.stream()
+                .filter(novel -> novel.getTitle().length() == length)
+                .collect(Collectors.toList());
     }
 
     /**
@@ -236,5 +251,12 @@ public class BookStore {
         System.out.println("======================================================");
         System.out.println("Output from getOldestBook()");
         System.out.println("The oldest book in the collection is " + canadaBooks.getOldestBook());
+        System.out.println("======================================================");
+        System.out.println("Output from getBooksThisLength(19)");
+        System.out.println("This is the list of books whose title contains 19 characters" +
+                canadaBooks.getBooksThisLength(19) + "\n");
+        System.out.println("======================================================");
+        System.out.println("Thank you for using " + canadaBooks.bookStoreName + "!");
+
     } // end of main method
 } // end of class
