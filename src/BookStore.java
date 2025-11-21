@@ -158,13 +158,48 @@ public class BookStore {
             return (year >= firstYear) && (year <= lastYear);
         });
     }
-    // howManyBooksContain(string word)
+
+    /**
+     * Counts how many book titles contain a given word (case-insensitive).
+     * @param word The word to search for in the titles.
+     * @return The number of books containing the word.
+     */
     int howManyBooksContain(String word){
         return (int) novels.stream().filter(novel -> novel.getTitle().toUpperCase().contains(word.toUpperCase())).count();
     }
-    // whichPercentWrittenBetween(int firstYear, int lastYear)
-    //getOldestBook()
-    //getBooksTHisLength(int Title Length)
+
+    /**
+     * Calculates the percentage of novels in the collection that were published within a given range of years.
+     *
+     * @param firstYear The starting year of the range (inclusive).
+     * @param lastYear  The ending year of the range (inclusive).
+     * @return The percentage of books written in that range, or 0.0 if there are no books.
+     */
+    double whichPercentWrittenBetween(int firstYear, int lastYear){
+        if (novels == null || novels.isEmpty()) {
+            return 0.0;
+        }
+        long countInRange = novels.stream()
+                .filter(novel ->{
+                    int year = novel.getYearPublished();
+                    return (year >= firstYear) && (year <= lastYear);
+                })
+                .count();
+
+        return ((double) countInRange / novels.size()) * 100.0;
+    }
+
+    String getOldestBook(){
+        Comparator<Novel> yearPublishedComparator = Comparator.comparingInt(Novel::getYearPublished);
+        Optional<Novel> oldestBook = novels.stream()
+                .min(yearPublishedComparator);
+        if (oldestBook.isPresent()) {
+            return oldestBook.get().toString();
+        }
+
+           return "No books found.";
+
+    }
 
     /**
      * The main method for the BookStore application.
@@ -195,5 +230,11 @@ public class BookStore {
         System.out.println("howManyBooksContain('sun')");
         System.out.println("There are "+ canadaBooks.howManyBooksContain("sun")+ " books with the word 'sun' in the title" );
         System.out.println("======================================================");
+        System.out.println("whichPercentWrittenBetween(1920,1940)");
+        double percentage = canadaBooks.whichPercentWrittenBetween(1920, 1940);
+        System.out.println(String.format("%.2f%% of books were written between 1920 and 1940.", percentage));
+        System.out.println("======================================================");
+        System.out.println("Output from getOldestBook()");
+        System.out.println("The oldest book in the collection is " + canadaBooks.getOldestBook());
     } // end of main method
 } // end of class
